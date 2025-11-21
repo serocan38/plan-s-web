@@ -1,46 +1,104 @@
-# Getting Started with Create React App
+# Plan-S Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Satellite tracking and visualization application built with React, TypeScript, and Three.js.
+
+## Features
+
+- 🛰️ **Satellite Tracking** - Real-time satellite position tracking
+- 🌍 **3D Globe Visualization** - Interactive Earth with satellite orbits
+- 📊 **Pass Predictions** - Calculate satellite passes over your location
+- ⏱️ **Next Pass** - Quick access to the next visible pass
+- 🔄 **TLE Updates** - Automatic Two-Line Element updates from Space-Track
+- 👥 **User Management** - Admin and regular user roles
+- 🎨 **Modern UI** - Clean, responsive interface with dark theme
+
+## Tech Stack
+
+- **Frontend**: React 18, TypeScript
+- **3D Graphics**: Three.js, React Three Fiber
+- **UI Components**: Material-UI (MUI)
+- **Styling**: Tailwind CSS
+- **State Management**: React Context API
+- **Real-time**: Socket.IO
+- **Build Tool**: Create React App with CRACO
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 16+
+- npm or yarn
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your configuration
+
+# Start development server
+npm start
+```
+
+The app will open at [http://localhost:3000](http://localhost:3000)
+
+### Environment Variables
+
+```env
+REACT_APP_API_URL=http://localhost:3000/api
+REACT_APP_WS_URL=http://localhost:3000
+```
+
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── atoms/          # Basic UI elements (Button, Badge, etc.)
+│   ├── molecules/      # Composite components (Card, TimeControl, etc.)
+│   ├── organisms/      # Complex components (Header, Sidebar, Globe)
+│   └── templates/      # Page layouts
+├── context/            # React Context providers
+├── pages/              # Page components
+├── router/             # Routing configuration
+├── services/           # API and service layer
+├── types/              # TypeScript type definitions
+└── utils/              # Utility functions
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+```bash
+npm start       # Start development server
+npm build       # Build for production
+npm test        # Run tests
+npm run lint    # Run Biome linter
+```
 
-### `npm start`
+## User Roles
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Admin**: Full access - can add, edit, delete satellites and refresh TLEs
+- **User**: View-only access - can view satellites and calculate passes
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Key Features
 
-### `npm test`
+### Satellite Management
+- Add satellites by NORAD ID or search catalog
+- Edit satellite information
+- Refresh TLE data from Space-Track
+- Delete satellites (Admin only)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Pass Predictions
+- **Next Pass**: Quick view of the next visible satellite pass
+- **All Passes**: Comprehensive list of upcoming passes
+- Configurable minimum elevation and search duration
 
-### `npm run build`
+### 3D Visualization
+- Interactive globe with real-time satellite positions
+- Orbital paths visualization
+- Ground track display
+- Time control for future/past positions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
